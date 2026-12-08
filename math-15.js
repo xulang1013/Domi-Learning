@@ -164,4 +164,93 @@ const initialMathRecords = [
     "photo": "",
     "mastered": false
   }
+,
+{
+  "id": "math-notebook-20261208-16",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题16　比较大小",
+  "body": "4×7 ○ 5×6",
+  "reason": "28＜30，填＜。照片所填看起来正确，作为复习题收录。",
+  "practice": "6×4 ○ 5×5；答案：＜",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-17",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题17　比较大小",
+  "body": "4×6 ○ 32−8",
+  "reason": "24＝24，填＝。照片所填正确，作为复习题收录。",
+  "practice": "3×8 ○ 30−6；答案：＝",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-18",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题18　最大能填几",
+  "body": "32−（ ）＞42−17",
+  "reason": "右边25，32−6＝26＞25，32−7＝25不符合。最大填6。照片答案正确，作为复习题收录。",
+  "practice": "40−（ ）＞35−8；答案：12",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-19",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题19　最大能填几",
+  "body": "7×（ ）−6＜36",
+  "reason": "7×5−6＝29＜36；7×6−6＝36，不符合严格小于。最大填5。照片答案正确，中间计算书写待核对。",
+  "practice": "8×（ ）−5＜43；答案：5",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-20",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题20　最大能填几",
+  "body": "（ ）×6＋4＜60",
+  "reason": "9×6＋4＝58＜60；10×6＋4＝64。最大填9。照片答案正确，中间计算书写待核对。",
+  "practice": "（ ）×7＋3＜60；答案：8",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-21",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题21　等式填空",
+  "body": "（ ）×3＝6×8",
+  "reason": "6×8＝48，48÷3＝16。照片答案正确，作为复习题收录。",
+  "practice": "（ ）×4＝8×6；答案：12",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-22",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "复习题22　应用题：一周写字",
+  "body": "欢欢每天写8个大字，一周后还剩6个大字没写，一共要写多少个大字？",
+  "reason": "7×8＋6＝62（个）。照片答案正确，作为复习题收录。",
+  "practice": "每天写6个字，一周后还剩5个，一共多少？答案：47个",
+  "photo": "",
+  "mastered": false
+},
+{
+  "id": "math-notebook-20261208-23",
+  "type": "mistake",
+  "date": "2026-12-08",
+  "title": "错题23　应用题：满减优惠",
+  "body": "三种饮品分别6元、7元、8元。满20元减4元，买3杯不相同的饮品，最少花多少钱？",
+  "reason": "6＋7＋8＝21（元），21−4＝17（元）。原答案17元正确，但原列式按三杯相同饮品计算，不符合“不相同”。重点审题。",
+  "practice": "三种饮品分别5元、8元、9元，满20减3，买三杯不同饮品。答案：19元",
+  "photo": "",
+  "mastered": false
+}
 ];
