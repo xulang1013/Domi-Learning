@@ -67,6 +67,16 @@ function button(name,action,className) {
   el.addEventListener('click',action);
   return el;
 }
+function reveal(label, content) {
+  const details = node('details','','answer-reveal');
+  details.append(node('summary',label),node('p',content));
+  return details;
+}
+function splitPractice(value) {
+  const match = /[（(]?\s*(?:参考答案|变式答案|正确答案|答案|参考)\s*[：:]/.exec(value);
+  if (!match) return null;
+  return [value.slice(0,match.index).trim(),value.slice(match.index+match[0].length).trim()];
+}
 function reviewable(row) { return row.type === 'mistake' || row.type === 'english' || row.type === 'other'; }
 function render() {
   byId('total').textContent = records.length;
@@ -96,16 +106,25 @@ function render() {
   for (const record of shown) {
     const card = node('article','');
     const status = reviewable(record) ? (record.mastered ? ' · 已掌握' : ' · 待复习') : '';
-    card.append(node('div',record.date+' · '+labels[record.type]+status,'meta'),node('h3',record.title));
+    card.append(node('div',record.date+' · '+labels[record.type]+status,'meta'),node('h3',record.type === 'mistake' ? record.title : record.title.replace(/^(英语|语文)\s*(\d+).*$/, '$1 $2｜复习练习')));
     if (record.body) card.append(node('p',record.body));
-    if (record.reason) card.append(node('p','错因与订正：'+record.reason));
-    if (record.practice) card.append(node('p','变式练习：'+record.practice));
+    if (record.reason) card.append(reveal('查看正确答案与解析',record.reason));
+    if (record.practice) {
+      const parts = splitPractice(record.practice);
+      if (parts) {
+        card.append(node('h4','变式练习'),node('p',parts[0]),reveal('查看变式答案',parts[1]));
+      } else {
+        card.append(reveal('查看变式练习（可能包含答案）',record.practice));
+      }
+    }
     if (record.photo) {
       const image = node('img','');
       image.src = record.photo;
       image.alt = '题目原图';
       image.loading = 'lazy';
-      card.append(image);
+      const original = node('details','','answer-reveal');
+      original.append(node('summary','查看原作业照片（可能包含答案）'),image);
+      card.append(original);
     }
     const actions = node('div','','actions');
     if (reviewable(record)) actions.append(button(record.mastered ? '改为待复习' : '标记已掌握',() => {
