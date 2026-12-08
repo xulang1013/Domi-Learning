@@ -21,6 +21,13 @@ try {
     localStorage.setItem(key, JSON.stringify(records));
     localStorage.setItem(seedKey, '1');
   }
+  const englishSeedKey = key + '-english-20261208';
+  if (!localStorage.getItem(englishSeedKey)) {
+    const existing = new Set(records.map(row => row.id));
+    records.push(...initialEnglishRecords.filter(row => valid(row) && !existing.has(row.id)));
+    localStorage.setItem(key, JSON.stringify(records));
+    localStorage.setItem(englishSeedKey, '1');
+  }
 }
 catch { notice('无法读取本机记录。可尝试导入已有备份。'); }
 
@@ -46,10 +53,11 @@ function button(name,action,className) {
   el.addEventListener('click',action);
   return el;
 }
+function reviewable(row) { return row.type === 'mistake' || row.type === 'english'; }
 function render() {
   byId('total').textContent = records.length;
-  byId('review').textContent = records.filter(r => r.type === 'mistake' && !r.mastered).length;
-  byId('mastered').textContent = records.filter(r => r.type === 'mistake' && r.mastered).length;
+  byId('review').textContent = records.filter(r => reviewable(r) && !r.mastered).length;
+  byId('mastered').textContent = records.filter(r => reviewable(r) && r.mastered).length;
   const query = byId('search').value.trim().toLowerCase();
   const shown = records.filter(r => (filter === 'all' || r.type === filter) &&
     [r.title,r.body,r.reason,r.practice].join(' ').toLowerCase().includes(query))
@@ -73,7 +81,7 @@ function render() {
   }
   for (const record of shown) {
     const card = node('article','');
-    const status = record.type === 'mistake' ? (record.mastered ? ' · 已掌握' : ' · 待复习') : '';
+    const status = reviewable(record) ? (record.mastered ? ' · 已掌握' : ' · 待复习') : '';
     card.append(node('div',record.date+' · '+labels[record.type]+status,'meta'),node('h3',record.title));
     if (record.body) card.append(node('p',record.body));
     if (record.reason) card.append(node('p','错因与订正：'+record.reason));
@@ -86,7 +94,7 @@ function render() {
       card.append(image);
     }
     const actions = node('div','','actions');
-    if (record.type === 'mistake') actions.append(button(record.mastered ? '改为待复习' : '标记已掌握',() => {
+    if (reviewable(record)) actions.append(button(record.mastered ? '改为待复习' : '标记已掌握',() => {
       try { save(records.map(r => r.id === record.id ? {...r,mastered:!r.mastered} : r)); notice('复习状态已更新。'); }
       catch { notice('保存失败，请检查浏览器存储。'); }
     }));
@@ -122,7 +130,7 @@ form.addEventListener('submit',async event => {
     const type = fields.type.value;
     const row = {id:editing?.id || crypto.randomUUID(),type,date:fields.date.value,title:fields.title.value.trim(),body:fields.body.value.trim(),
       reason:fields.reason.value.trim(),practice:fields.practice.value.trim(),
-      photo,mastered:type === 'mistake' && Boolean(editing?.mastered)};
+      photo,mastered:reviewable({type}) && Boolean(editing?.mastered)};
     const file = fields.photo.files[0];
     if (file) {
       if (file.size > 2 * 1024 * 1024) throw Error('请选择小于 2 MB 的题目图片。');
