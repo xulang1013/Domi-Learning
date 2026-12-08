@@ -28,6 +28,13 @@ try {
     localStorage.setItem(key, JSON.stringify(records));
     localStorage.setItem(englishSeedKey, '1');
   }
+  const chineseSeedKey = key + '-chinese-20261208';
+  if (!localStorage.getItem(chineseSeedKey)) {
+    const existing = new Set(records.map(row => row.id));
+    records.push(...initialChineseRecords.filter(row => valid(row) && !existing.has(row.id)));
+    localStorage.setItem(key, JSON.stringify(records));
+    localStorage.setItem(chineseSeedKey, '1');
+  }
 }
 catch { notice('无法读取本机记录。可尝试导入已有备份。'); }
 
@@ -53,7 +60,7 @@ function button(name,action,className) {
   el.addEventListener('click',action);
   return el;
 }
-function reviewable(row) { return row.type === 'mistake' || row.type === 'english'; }
+function reviewable(row) { return row.type === 'mistake' || row.type === 'english' || row.type === 'other'; }
 function render() {
   byId('total').textContent = records.length;
   byId('review').textContent = records.filter(r => reviewable(r) && !r.mastered).length;
