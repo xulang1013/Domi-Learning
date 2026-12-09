@@ -56,11 +56,26 @@ dialog{border-top:5px solid #89c7e9;max-height:90dvh}
   .toolbar button{padding-inline:10px}
 }
 .answer-reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#f6fbff}.answer-reveal summary{cursor:pointer;color:var(--green);font-weight:650}.answer-reveal[open]{background:#fff}.answer-reveal p{margin:12px 0 4px}article h4{margin:18px 0 6px}
+
+#daily-mission{margin:0 0 24px;padding:22px;border:1px solid #bcd1f5;border-radius:20px;background:linear-gradient(145deg,#eef4ff,#f9fcff);box-shadow:0 3px 12px #264e8010}
+.mission-title{font-weight:800;font-size:1.5rem;color:#233b70}
+#daily-mission>p{margin:6px 0 12px}#daily-mission h3{margin:12px 0}
+.mission-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.mission-metrics span{border:1px solid #d1e0f5;background:white;border-radius:12px;padding:8px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+#mission-clock::before{content:"剩余 "}
+#daily-mission progress{width:100%;height:10px;accent-color:#2866ad;display:block;margin:12px 0}
+.mission-question{margin:15px 0;border-left-color:#77a4e5}
+.mission-question h3{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.mission-answer{background:#eaf5ef;border-radius:10px;padding:12px}
+.mission-question>button{margin:8px 8px 0 0}
+#daily-mission .primary{background:#295fa4;border-color:#295fa4}
+@media(max-width:540px){#daily-mission{padding:16px}.mission-metrics span{padding:7px 9px;font-size:.9rem}.mission-question{padding:14px}}
 </style>
 <header><div class="wrap bar"><div class="brand"><img class="mark" src="./earth-book-192.png" alt="" width="39" height="39"> 多米学习</div><button class="primary" data-add>＋ 新增记录</button></div></header>
 <main class="wrap">
 <section class="hero"><span class="notebook" aria-hidden="true"></span><h1>小学学习档案</h1><p>记下学过的内容，回看错题，复习后标记掌握。</p></section>
 <section class="stats" aria-label="记录统计"><div class="stat"><strong id="total">0</strong><span>全部记录</span></div><div class="stat"><strong id="review">0</strong><span>待复习错题</span></div><div class="stat"><strong id="mastered">0</strong><span>已掌握错题</span></div></section>
+<section id="daily-mission" aria-label="每日太空闯关"><p>正在加载每日闯关…</p></section>
 <div class="sectionhead"><h2>学习档案</h2><div><button id="export">导出</button> <button id="import">导入</button><input hidden type="file" id="backup" accept=".json,application/json"></div></div>
 <div class="toolbar" aria-label="筛选记录"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="mistake" aria-pressed="false">数学学习</button><button data-filter="english" aria-pressed="false">英语学习</button><button data-filter="other" aria-pressed="false">语文学习</button><input id="search" type="search" placeholder="搜索学习记录" aria-label="搜索学习记录"></div>
 <p id="notice" role="status" hidden></p><div class="list" id="list"></div>
@@ -81,4 +96,5 @@ dialog{border-top:5px solid #89c7e9;max-height:90dvh}
 <script src="english-20261208.js"></script>
 <script src="chinese-20261208.js"></script>
 <script src="app.js?v=20261209order1"></script>
+<script src="daily-mission.js?v=20261209a"></script>
 </html>
