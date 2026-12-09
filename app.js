@@ -83,9 +83,20 @@ function render() {
   byId('review').textContent = records.filter(r => reviewable(r) && !r.mastered).length;
   byId('mastered').textContent = records.filter(r => reviewable(r) && r.mastered).length;
   const query = byId('search').value.trim().toLowerCase();
-  const shown = records.filter(r => (filter === 'all' || r.type === filter) &&
-    [r.title,r.body,r.reason,r.practice].join(' ').toLowerCase().includes(query))
-    .sort((a,b) => b.date.localeCompare(a.date));
+  // Number each subject independently before applying search or subject filters.
+  // Keep record IDs and stored review progress unchanged.
+  const subjectOrder = Object.keys(labels);
+  const seedOrder = new Map([...initialMathRecords, ...initialEnglishRecords, ...initialChineseRecords].map((r,i) => [r.id,i]));
+  const storedOrder = new Map(records.map((r,i) => [r.id,i]));
+  const ordered = [...records].sort((a,b) =>
+    subjectOrder.indexOf(a.type) - subjectOrder.indexOf(b.type) ||
+    a.date.localeCompare(b.date) ||
+    (seedOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (seedOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER) ||
+    storedOrder.get(b.id) - storedOrder.get(a.id));
+  const counts = {};
+  const numbers = new Map(ordered.map(r => [r.id, counts[r.type] = (counts[r.type] || 0) + 1]));
+  const shown = ordered.filter(r => (filter === 'all' || r.type === filter) &&
+    [r.title,r.body,r.reason,r.practice,'第'+numbers.get(r.id)+'题'].join(' ').toLowerCase().includes(query));
   const list = byId('list');
   list.replaceChildren();
   if (!shown.length) {
@@ -106,7 +117,13 @@ function render() {
   for (const record of shown) {
     const card = node('article','');
     const status = reviewable(record) ? (record.mastered ? ' · 已掌握' : ' · 待复习') : '';
-    card.append(node('div',record.date+' · '+labels[record.type]+status,'meta'),node('h3',record.type === 'mistake' ? record.title : record.title.replace(/^(英语|语文)\s*(\d+).*$/, '$1 $2｜复习练习')));
+    const numberedTitle = '第'+numbers.get(record.id)+'题';
+    // Keep the existing answer-safe titles for English and Chinese.
+    const topic = record.type === 'mistake'
+      ? record.title.replace(/^(错题|复习题)\s*\d+\s*[｜|：:、.．-]?\s*/, '')
+      : /^(英语|语文)\s*\d+/.test(record.title) ? '复习练习' : record.title;
+    const kind = /^复习题/.test(record.title) ? ' · 复习题' : '';
+    card.append(node('div',record.date+' · '+labels[record.type]+status+kind,'meta'),node('h3',numberedTitle+'｜'+topic));
     if (record.body) card.append(node('p',record.body));
     if (record.reason) card.append(reveal('查看正确答案与解析',record.reason));
     if (record.practice) {
