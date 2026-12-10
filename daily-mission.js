@@ -66,7 +66,7 @@ function pick(date){
  const picks=[];
  for(const [type,count] of [['mistake',3],['other',1],['english',1]]){
   const pool=records.filter(r=>r.type===type&&variantsFor(r).length);
-  const rank=r=>{const s=state.skills[r.id];if(s?.due<=date)return s.streak===0?0:1;if(!s)return r.mastered?4:2;return 3;};
+  const rank=r=>{const s=state.skills[r.id];if(s?.due<=date)return s.streak===0?0:s.streak<3?1:4;if(!s)return r.mastered?4:2;return s.streak>=3?5:3;};
   pool.sort((a,b)=>rank(a)-rank(b)||String(state.skills[a.id]?.last||'').localeCompare(String(state.skills[b.id]?.last||''))||a.id.localeCompare(b.id));
   for(const r of pool.slice(0,count)){
    const variants=variantsFor(r),s=state.skills[r.id],i=s?(s.attempts||0)%variants.length:0;
@@ -115,6 +115,21 @@ function paint(){
  const recent=Object.values(state.days).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
  for(const x of recent){const n=x.picks.filter(p=>p.result!==null).length,c=x.picks.filter(p=>p.result==='correct').length;history.append(node('p',x.date+'：完成 '+n+'/'+x.picks.length+'，独立答对 '+c+' 道，奖励'+(x.reward?'已确认':'未确认')));}
  root.append(history);
+ const review=node('details','','answer-reveal');
+ const wrong=Object.values(state.days).sort((a,b)=>b.date.localeCompare(a.date)).flatMap(x=>(x.picks||[]).map((p,i)=>({p,i,date:x.date})).filter(x=>x.p.result==='review'));
+ review.append(node('summary','📖 闯关错题回顾（'+wrong.length+' 道历史错题）'));
+ review.open=finished&&wrong.some(x=>x.date===s.date);
+ if(!wrong.length)review.append(node('p','暂无闯关错题。'));
+ for(const {p,i,date} of wrong){
+  const skill=state.skills[p.id];
+  const card=node('article','','mission-question');
+  card.append(node('div',date+' · 第 '+(i+1)+' 关 · '+names[p.type],'meta'),node('h3',p.q));
+  const answer=node('details','','answer-reveal');
+  answer.append(node('summary','做完后查看答案与思路'),node('p',p.a,'mission-answer'));
+  card.append(answer,node('p',skill?.streak>=3?'复习状态：已掌握（连续三次独立答对）':'复习状态：待巩固 · 连续答对 '+(skill?.streak||0)+'/3 次','meta'));
+  review.append(card);
+ }
+ root.append(review);
 }
 function showQuestion(s){
  if(root.querySelector('.mission-question'))return;
