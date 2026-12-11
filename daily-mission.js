@@ -48,6 +48,28 @@ const extra={
 'chinese-notebook-20261208-07':['“月亮像一条小船。”什么被比作小船？填量词：一（　）小船。','月亮；条（或艘）。'],
 'chinese-notebook-20261208-08':['“小树茁壮地成长。”茁壮更接近“健壮”还是“瘦弱”？','健壮。']
 };
+const gradingRules={"math-notebook-20261201-01":[["78"],["76"]],"math-notebook-20261201-02":[["42"],["31"]],"math-notebook-20261201-03":[["94","31"],["86","51"]],"math-notebook-20261201-04":[["83"],["81"]],"math-notebook-20261201-05":[["8"],["8"]],"math-notebook-20261201-06":[["29"],["23"]],"math-notebook-20261201-07":[[["够","够分","够分了","可以","是","够的"]],[["够","够分","够分了","可以","是","够的"]]],"math-notebook-20261201-08":[["23"],["14"]],"math-notebook-20261201-09":[["2","9"],["3","8"]],"math-notebook-20261201-10":[["28"],["23"]],"math-notebook-20261201-11":[["16"],["64"]],"math-notebook-20261201-12":[["29"],["46"]],"math-notebook-20261201-13":[["11"],["30"]],"math-notebook-20261201-14":[["24"],["36"]],"math-notebook-20261201-15":[["4"],["5"]],"math-notebook-20261208-16":[["<"],[">"]],"math-notebook-20261208-17":[["="],["="]],"math-notebook-20261208-18":[["12"],["15"]],"math-notebook-20261208-19":[["5"],["5"]],"math-notebook-20261208-20":[["8"],["7"]],"math-notebook-20261208-21":[["12"],["10"]],"math-notebook-20261208-22":[["47"],["53"]],"math-notebook-20261208-23":[["19"],["18"]],"english-notebook-20261208-01":[["from"],["from"]],"english-notebook-20261208-02":[["Yes, I do","No, I don't"],["Yes, I do","No, I don't"]],"english-notebook-20261208-03":[["Rr","Tt"],["Ll","Nn"]],"english-notebook-20261208-04":[["Does","has"],["Does","has"]],"english-notebook-20261208-05":[[["B","Run in the hall"]],[["B","Shout"]]],"english-notebook-20261208-06":[["play","These"],["sing","These"]],"english-notebook-20261208-07":[["Jj","Ll","u","w"],["Gg","Ii","o","q"]],"english-notebook-20261208-08":[["good","well","try"],["good","well","help"]],"english-notebook-20261208-09":[["has","apples"],["has","pears"]],"english-notebook-20261208-10":[[["F","False","错","错误","×","不正确"]],[["F","False","错","错误","×","不正确"]]],"english-notebook-20261208-11":[["Winter","teeth"],["Spring","feet"]],"chinese-notebook-20261208-01":[["艰","坚"],["艰","坚"]],"chinese-notebook-20261208-02":[[["B","提高数学成绩"]],[["B","买玩具"]]],"chinese-notebook-20261208-03":[[["shì","shi4"],["sì","si4"]],[["sì","si4"],["shì","shi4"]]],"chinese-notebook-20261208-04":[["墓","蜂","峰"],["峰","幕","锋"]],"chinese-notebook-20261208-05":[["穷且益坚，不坠青云之志"],["穷且益坚，不坠青云之志"]],"chinese-notebook-20261208-06":[[["两","2","两句","二句","2句"],["下雨","因为下雨","因为下雨了","下雨了"]],[["两","2","两句","二句","2句"],["天黑","天黑了","因为天黑","因为天黑了"]]],"chinese-notebook-20261208-07":[["白烟","股","阵"],["月亮",["条","艘"]]],"chinese-notebook-20261208-08":[["枯萎脱落"],["健壮"]]};
+function normalized(v,caseSensitive=false){
+ let t=String(v).normalize("NFKC").trim().replace(/[’‘]/g,"'").replace(/[\s,，。.!！?？、；;：:]/g,"");
+ if(!caseSensitive)t=t.toLowerCase();
+ if(/^[+-]?\d+(?:元钱|元|个|支|只|颗|本|厘米|段)?$/.test(t))t=String(Number(t.match(/^[+-]?\d+/)[0]));
+ return t;
+}
+function matches(input,expected,caseSensitive=false){return input.length===expected.length&&expected.every((group,i)=>(Array.isArray(group)?group:[group]).some(a=>normalized(a,caseSensitive)===normalized(input[i],caseSensitive)));}
+function expectedFor(p){
+ const rules=gradingRules[p.id];if(!rules)return null;
+ if(extra[p.id]?.[0]===p.q)return rules[1];
+ const original=[...initialMathRecords,...initialEnglishRecords,...initialChineseRecords].find(r=>r.id===p.id);
+ const pair=original&&splitPractice(original.practice);
+ return pair&&pair[0]===p.q?rules[0]:null;
+}
+function fieldLabels(p,expected){
+ if(p.id==='math-notebook-20261201-09')return ['★ 的值','▲ 的值'];
+ if(p.id==='english-notebook-20261208-02')return ['肯定回答','否定回答'];
+ return expected&&expected.length>1?expected.map((_,i)=>'第 '+(i+1)+' 空／小问'):['你的答案'];
+}
+function submittedText(p){return Array.isArray(p.inputs)?p.inputs.join('；'):'';}
+
 let state={days:{},skills:{}};
 let storageWarning='';
 try{const x=JSON.parse(localStorage.getItem(storageKey)||'null');if(x&&x.days&&x.skills)state=x;}catch{storageWarning='无法读取此前闯关记录。';}
@@ -107,7 +129,7 @@ function paint(){
   root.append(node('h3',perfect?'🎉 五关全过！':'🎉 今日任务完成！'),node('p','独立答对 '+score+'/5 题，获得 '+score+' 颗星。'+(perfect?' 请爸爸妈妈检查解题思路并领取家庭奖励。':' 需要巩固的题目以后会再出现。')));
   if(perfect){const claim=button(s.reward?'家庭奖励已确认':'家长确认奖励',()=>{if(!s.reward&&confirm('家长确认已经兑现本次奖励？')){s.reward=true;persist();paint();}},'primary');claim.disabled=s.reward;root.append(claim);}
  }else if(!active){
-  root.append(node('p',s.elapsed>=900?'15分钟到了，先休息。仍可不限时完成剩余题，不扣星。':'每天只做五道题。先独立完成，再对照答案，爸爸妈妈可以帮忙确认。'));
+  root.append(node('p',s.elapsed>=900?'15分钟到了，先休息。仍可不限时完成剩余题，不扣星。':'每天五道题。先输入答案，再提交判题；正确答案提交后才显示。'));
   if(s.elapsed>=900){root.append(button('休息后继续（不限时）',()=>{s.untimed=true;persist();showQuestion(s);},'primary'));}else root.append(button(s.started?'继续闯关':'开始今日闯关',start,'primary'));
   if(s.untimed)showQuestion(s);
  }else showQuestion(s);
@@ -126,6 +148,7 @@ function paint(){
   card.append(node('div',date+' · 第 '+(i+1)+' 关 · '+names[p.type],'meta'),node('h3',p.q));
   const answer=node('details','','answer-reveal');
   answer.append(node('summary','做完后查看答案与思路'),node('p',p.a,'mission-answer'));
+  if(submittedText(p))card.append(node('p','当时提交：'+submittedText(p),'meta'));
   card.append(answer,node('p',skill?.streak>=3?'复习状态：已掌握（连续三次独立答对）':'复习状态：待巩固 · 连续答对 '+(skill?.streak||0)+'/3 次','meta'));
   review.append(card);
  }
@@ -136,11 +159,40 @@ function showQuestion(s){
  const p=s.picks.find(x=>x.result===null);if(!p)return;
  const q=node('article','','mission-question');q.id='active-mission-question';
  q.append(node('div','第 '+(s.picks.indexOf(p)+1)+' 关 · '+names[p.type],'meta'),node('h3',p.q));
- q.append(node('p','在纸上写答案和思路。','meta'));
- if(!p.checked){q.append(button('我做完了，核对答案',()=>{p.checked=true;persist();paint();},'primary'));}
- else{
-  q.append(node('p',p.a,'mission-answer'),node('p','请家长或多米按实际作答判断：答案和思路都对吗？','meta'));
-  const actions=node('div','','actions');actions.append(button('独立答对 ★',()=>rate(s,p,true),'primary'),button('需要订正',()=>rate(s,p,false)));q.append(actions);
+ const expected=expectedFor(p);
+ const sensitive=/^english-notebook-20261208-(03|07)$/.test(p.id);
+ q.append(node('p','先独立思考，把最终答案填入下面的输入框。数学可以在纸上列式。','meta'));
+ if(!p.submitted){
+  const form=node('form','','mission-entry');
+  const labels=fieldLabels(p,expected);
+  const fields=labels.map((label,i)=>{
+   const wrap=node('label',label);
+   const input=node('input','');input.type='text';input.required=true;input.autocomplete='off';input.setAttribute('autocorrect','off');input.setAttribute('spellcheck','false');input.placeholder='请输入答案';
+   input.value=Array.isArray(p.draft)?(p.draft[i]||''):'';
+   input.addEventListener('input',()=>{p.draft=fields.map(f=>f.value);});
+   wrap.append(input);form.append(wrap);return input;
+  });
+  const error=node('p','','meta');error.setAttribute('role','alert');
+  const submit=node('button','提交答案','primary');submit.type='submit';form.append(submit,error);
+  form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const values=fields.map(f=>f.value.trim());
+   if(values.some(v=>!v)){error.textContent='请先填写每个答案，再提交。';return;}
+   p.inputs=values;p.submitted=true;p.checked=true;delete p.draft;
+   p.verdict=expected?matches(values,expected,sensitive):null;
+   persist();paint();
+  });
+  q.append(form);
+ }else{
+  q.append(node('p','你的答案：'+submittedText(p)),node('h3',p.verdict===true?'答对了！ ★':p.verdict===false?'这次还需要练习，看看正确思路吧。':'本题需要家长核对'));
+  q.append(node('p','参考答案与解析：'+p.a,'mission-answer'));
+  if(typeof p.verdict==='boolean'){
+   q.append(button(s.picks.filter(x=>x.result===null).length===1?'查看闯关成绩':'下一关',()=>rate(s,p,p.verdict),'primary'));
+  }else{
+   q.append(node('p','这是尚未配置自动判分规则的题目。请家长核对已提交的答案和思路。','meta'));
+   const actions=node('div','','actions');
+   actions.append(button('家长确认答对',()=>rate(s,p,true),'primary'),button('家长确认需订正',()=>rate(s,p,false)));q.append(actions);
+  }
  }
  if(active)q.append(button('暂停休息',()=>{stop();persist();paint();}));
  root.append(q);
