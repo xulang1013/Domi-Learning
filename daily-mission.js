@@ -132,9 +132,9 @@ function paint(){
  root.append(review);
 }
 function showQuestion(s){
- if(root.querySelector('.mission-question'))return;
+ if(root.querySelector('#active-mission-question'))return;
  const p=s.picks.find(x=>x.result===null);if(!p)return;
- const q=node('article','','mission-question');
+ const q=node('article','','mission-question');q.id='active-mission-question';
  q.append(node('div','第 '+(s.picks.indexOf(p)+1)+' 关 · '+names[p.type],'meta'),node('h3',p.q));
  q.append(node('p','在纸上写答案和思路。','meta'));
  if(!p.checked){q.append(button('我做完了，核对答案',()=>{p.checked=true;persist();paint();},'primary'));}
