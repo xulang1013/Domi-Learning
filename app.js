@@ -42,6 +42,24 @@ try {
     localStorage.setItem(key, JSON.stringify(records));
     localStorage.setItem(englishSeedKey, '1');
   }
+  const englishCleanupKey = key + '-english-cleanup-20261213';
+  if (!localStorage.getItem(englishCleanupKey) && initialEnglishRecords.some(row => row.date === '2026-12-13')) {
+    const canonical = new Map(initialEnglishRecords.map(row => [row.id,row]));
+    const existing = new Map();
+    for (const row of records) {
+      if (!existing.has(row.id)) existing.set(row.id,row);
+      else if (row.mastered) existing.get(row.id).mastered = true;
+    }
+    // Preserve local edits in a private backup before refreshing the official English content.
+    localStorage.setItem(englishCleanupKey+'-backup',JSON.stringify(records.filter(r=>r.type==='english')));
+    for (const [id,row] of canonical) {
+      const previous=existing.get(id);
+      existing.set(id,previous?{...previous,...row,mastered:previous.mastered,photo:previous.photo||row.photo}:row);
+    }
+    records=[...existing.values()];
+    localStorage.setItem(key,JSON.stringify(records));
+    localStorage.setItem(englishCleanupKey,'1');
+  }
   const chineseSeedKey = key + '-chinese-20261208';
   if (!localStorage.getItem(chineseSeedKey)) {
     const existing = new Set(records.map(row => row.id));
