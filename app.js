@@ -28,6 +28,13 @@ try {
     localStorage.setItem(key, JSON.stringify(records));
     localStorage.setItem(mathDec8SeedKey, '1');
   }
+  const mathDec13SeedKey = key + '-math-20261213';
+  if (!localStorage.getItem(mathDec13SeedKey) && initialMathRecords.some(row => row.date === '2026-12-13')) {
+    const existing = new Set(records.map(row => row.id));
+    records.push(...initialMathRecords.filter(row => row.date === '2026-12-13' && valid(row) && !existing.has(row.id)));
+    localStorage.setItem(key, JSON.stringify(records));
+    localStorage.setItem(mathDec13SeedKey, '1');
+  }
   const englishSeedKey = key + '-english-20261208';
   if (!localStorage.getItem(englishSeedKey)) {
     const existing = new Set(records.map(row => row.id));
