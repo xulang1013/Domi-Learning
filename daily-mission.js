@@ -54,7 +54,7 @@ Object.assign(gradingRules,{"math-notebook-20261213-24":[["24"],["12"]],"math-no
 function normalized(v,caseSensitive=false){
  let t=String(v).normalize("NFKC").trim().replace(/[’‘]/g,"'").replace(/[\s,，。.!！?？、；;：:]/g,"");
  if(!caseSensitive)t=t.toLowerCase();
- if(/^[+-]?\d+(?:元钱|元|个|支|只|颗|本|厘米|段)?$/.test(t))t=String(Number(t.match(/^[+-]?\d+/)[0]));
+ if(/^[+-]?\d+(?:元钱|元|个|支|只|颗|本|厘米|米|段|人|种)?$/.test(t))t=String(Number(t.match(/^[+-]?\d+/)[0]));
  return t;
 }
 function matches(input,expected,caseSensitive=false){return input.length===expected.length&&expected.every((group,i)=>(Array.isArray(group)?group:[group]).some(a=>normalized(a,caseSensitive)===normalized(input[i],caseSensitive)));}
