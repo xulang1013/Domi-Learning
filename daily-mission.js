@@ -88,20 +88,49 @@ function variantsFor(r){
  // An explicitly separated variant is preferred over original text that may expose answers.
  return v;
 }
+// Rotate eligible topics by Shanghai day; recent served questions count even if unanswered.
+const rotationVersion=2;
+function hash(str){
+ let n=2166136261;
+ for(let i=0;i<str.length;i++)n=Math.imul(n^str.charCodeAt(i),16777619);
+ return n>>>0;
+}
 function pick(date){
  const picks=[];
+ const prior=Object.values(state.days).filter(x=>x.date<date&&Array.isArray(x.picks)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
+ const yesterday=addDays(date,-1),lastSeen=new Map();
+ for(const x of prior)for(const p of x.picks)if(!lastSeen.has(p.id))lastSeen.set(p.id,x.date);
+ const timestamp=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
  for(const [type,count] of [['mistake',3],['other',1],['english',1]]){
-  const pool=records.filter(r=>r.type===type&&variantsFor(r).length);
-  const rank=r=>{const s=state.skills[r.id];if(s?.due<=date)return s.streak===0?0:s.streak<3?1:4;if(!s)return r.mastered?4:2;return s.streak>=3?5:3;};
-  pool.sort((a,b)=>rank(a)-rank(b)||String(state.skills[a.id]?.last||'').localeCompare(String(state.skills[b.id]?.last||''))||a.id.localeCompare(b.id));
-  for(const r of pool.slice(0,count)){
-   const variants=variantsFor(r),s=state.skills[r.id],i=s?(s.attempts||0)%variants.length:0;
+  const pool=records.filter(r=>r.type===type&&variantsFor(r).length).sort((a,b)=>hash(a.id)-hash(b.id)||a.id.localeCompare(b.id));
+  if(!pool.length)continue;
+  const offset=(timestamp*count)%pool.length;
+  const rotated=pool.slice(offset).concat(pool.slice(0,offset)).map((r,index)=>({r,index}));
+  const tier=r=>{
+   const seen=lastSeen.get(r.id)||'',skill=state.skills[r.id];
+   if(seen===yesterday)return 3;
+   if(skill?.due<=date&&skill.streak===0)return 0;
+   if(!seen)return 1;
+   return 2;
+  };
+  rotated.sort((a,b)=>tier(a.r)-tier(b.r)||
+   (tier(a.r)===2?lastSeen.get(a.r.id).localeCompare(lastSeen.get(b.r.id)):0)||a.index-b.index);
+  for(const {r} of rotated.slice(0,count)){
+   const variants=variantsFor(r),previous=prior.flatMap(x=>x.picks).find(p=>p.id===r.id);
+   const previousIndex=previous?variants.findIndex(v=>v[0]===previous.q):-1;
+   const i=previousIndex>=0?(previousIndex+1)%variants.length:(state.skills[r.id]?.attempts||0)%variants.length;
    picks.push({id:r.id,type:r.type,q:variants[i][0],a:variants[i][1],variant:i,checked:false,result:null});
   }
  }
- return {date,picks,elapsed:0,started:false,reward:false};
+ return {date,picks,elapsed:0,started:false,reward:false,rotationVersion};
 }
-function session(){const d=day();if(!state.days[d]){state.days[d]=pick(d);persist();}return state.days[d];}
+function session(){
+ const d=day(),old=state.days[d];
+ if(!old||(old.rotationVersion!==rotationVersion&&!old.started&&!old.untimed&&!old.reward&&!old.elapsed&&Array.isArray(old.picks)&&old.picks.every(p=>!p.checked&&p.result===null&&!p.inputs?.length))){
+  state.days[d]=pick(d);persist();
+ }
+ return state.days[d];
+}
 function stop(){if(timer!==null)clearInterval(timer);timer=null;active=false;}
 function tick(){if(!active)return;const s=session();const now=Date.now();s.elapsed+=Math.max(0,Math.min(2,(now-last)/1000));last=now;if(s.elapsed>=900){s.elapsed=900;stop();persist();paint();return;}const t=byId('mission-clock');if(t)t.textContent=clock(s.elapsed);if(Math.floor(s.elapsed)%5===0)persist();}
 function clock(n){const r=Math.max(0,900-Math.floor(n));return String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');}
