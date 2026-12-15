@@ -131,6 +131,23 @@ function session(){
  }
  return state.days[d];
 }
+// A started mission may swap only untouched questions, once, without changing its clock or results.
+function refreshRemaining(s){
+ if(s.refreshed||s.elapsed>=900)return false;
+ const used=new Set(s.picks.map(p=>p.id));
+ const recent=new Set(Object.values(state.days).filter(x=>x.date===addDays(s.date,-1)).flatMap(x=>(x.picks||[]).map(p=>p.id)));
+ let changed=false;
+ for(let i=0;i<s.picks.length;i++){
+  const p=s.picks[i];if(p.checked||p.result!==null||p.inputs?.length)continue;
+  const candidates=records.filter(r=>r.type===p.type&&!used.has(r.id)&&variantsFor(r).length)
+    .sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id))||hash(s.date+'refresh'+a.id)-hash(s.date+'refresh'+b.id)||a.id.localeCompare(b.id));
+  const r=candidates[0];if(!r)continue;
+  const variants=variantsFor(r),j=(state.skills[r.id]?.attempts||0)%variants.length;
+  used.add(r.id);s.picks[i]={id:r.id,type:r.type,q:variants[j][0],a:variants[j][1],variant:j,checked:false,result:null};changed=true;
+ }
+ if(changed){s.refreshed=true;persist();}
+ return changed;
+}
 function stop(){if(timer!==null)clearInterval(timer);timer=null;active=false;}
 function tick(){if(!active)return;const s=session();const now=Date.now();s.elapsed+=Math.max(0,Math.min(2,(now-last)/1000));last=now;if(s.elapsed>=900){s.elapsed=900;stop();persist();paint();return;}const t=byId('mission-clock');if(t)t.textContent=clock(s.elapsed);if(Math.floor(s.elapsed)%5===0)persist();}
 function clock(n){const r=Math.max(0,900-Math.floor(n));return String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');}
@@ -166,6 +183,9 @@ function paint(){
   if(s.elapsed>=900){root.append(button('休息后继续（不限时）',()=>{s.untimed=true;persist();showQuestion(s);},'primary'));}else root.append(button(s.started?'继续闯关':'开始今日闯关',start,'primary'));
   if(s.untimed)showQuestion(s);
  }else showQuestion(s);
+ if(s.started&&!s.refreshed&&!finished&&!s.untimed&&s.elapsed<900){
+  root.append(button('换今天还没提交的题',()=>{if(confirm('只换今天还没提交的题，已完成的题和计时保留。现在换题吗？')){refreshRemaining(s);paint();}}));
+ }
  const history=node('details','','answer-reveal');history.append(node('summary','家长查看闯关成绩'));
  const recent=Object.values(state.days).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
  for(const x of recent){const n=x.picks.filter(p=>p.result!==null).length,c=x.picks.filter(p=>p.result==='correct').length;history.append(node('p',x.date+'：完成 '+n+'/'+x.picks.length+'，独立答对 '+c+' 道，奖励'+(x.reward?'已确认':'未确认')));}
