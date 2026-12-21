@@ -229,10 +229,12 @@ function showQuestion(s){
   const submit=node('button','提交答案','primary');submit.type='submit';form.append(submit,error);
   form.addEventListener('submit',event=>{
    event.preventDefault();
+   if(p.submitted||p.result!==null)return;
    const values=fields.map(f=>f.value.trim());
    if(values.some(v=>!v)){error.textContent='请先填写每个答案，再提交。';return;}
    p.inputs=values;p.submitted=true;p.checked=true;delete p.draft;
    p.verdict=expected?matches(values,expected,sensitive):null;
+   if(p.verdict===true){rate(s,p,true);return;}
    persist();paint();
   });
   q.append(form);
