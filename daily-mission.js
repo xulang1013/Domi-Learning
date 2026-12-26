@@ -53,14 +53,24 @@ Object.assign(extra,{"math-notebook-20261213-24":["（　）×5＝4×15","12"],"
 Object.assign(gradingRules,{"math-notebook-20261213-24":[["24"],["12"]],"math-notebook-20261213-25":[["7"],["7"]],"math-notebook-20261213-26":[["4","5","35"],["6","5","35"]],"math-notebook-20261213-27":[["6","42"],["6","48"]],"math-notebook-20261213-28":[["14"],["12"]],"math-notebook-20261213-29":[["4"],["5"]],"math-notebook-20261213-30":[["5"],["5"]],"math-notebook-20261213-31":[["59"],["49"]],"math-notebook-20261213-32":[["61"],["55"]],"math-notebook-20261213-33":[["48"],["35"]],"math-notebook-20261213-34":[["56"],["11"]],"math-notebook-20261213-35":[["3"],["2"]],"math-notebook-20261213-36":[["47"],["45"]],"math-notebook-20261213-37":[["28"],["40"]],"math-notebook-20261213-38":[["26"],["32"]],"math-notebook-20261213-39":[["58"],["69"]]});
 Object.assign(extra,{"english-notebook-20261208-12":["We go to work ___ bus. We live ___ Shanghai.","by；in"],"english-notebook-20261208-13":["I'll do ___ best. (I / my)","my"],"english-notebook-20261208-14":["Can I play with you? — ___ A. Yes, I can. B. Yes, of course.","B 或 Yes, of course"],"english-notebook-20261208-15":["___ a nice picture! Let's ___ again. (What / Try)","What；try"],"english-notebook-20261208-16":["选出不同类：he / she / my / they","my"],"english-notebook-20261208-17":["I like apples. Dad likes pears. Who likes pears?","Dad 或 Father"],"english-notebook-20261213-18":["选出不同类：small / spring / tall / big","spring"],"english-notebook-20261213-19":["I ___ the birds singing. A. smell B. hear C. taste","B 或 hear"],"english-notebook-20261213-20":["They talk ___ the weather. (about / to)","about"],"english-notebook-20261213-21":["The boys have bags. ___ bags are blue. (they)","Their"],"english-notebook-20261213-22":["I like ___ days. (wind)","windy"],"english-notebook-20261213-23":["I love ___ in the sea. (swim)","swimming 或 to swim"],"english-notebook-20261213-24":["The birds are ___ (sing).","singing"],"english-notebook-20261213-25":["A rabbit sees a fox. The rabbit is afraid. Who is afraid?","The rabbit 或 rabbit"]});
 Object.assign(gradingRules,{"english-notebook-20261208-12":[["for","on"],["by","in"]],"english-notebook-20261208-13":[["we","our"],["my"]],"english-notebook-20261208-14":[[["A","Yes, of course"]],[["B","Yes, of course"]]],"english-notebook-20261208-15":[["Try","What"],["What","try"]],"english-notebook-20261208-16":[["swim"],["my"]],"english-notebook-20261208-17":[[["Mum","Mom","Mother"]],[["Dad","Father"]]],"english-notebook-20261213-18":[["rainy"],["spring"]],"english-notebook-20261213-19":[[["A","see"]],[["B","hear"]]],"english-notebook-20261213-20":[["about"],["about"]],"english-notebook-20261213-21":[["Their"],["Their"]],"english-notebook-20261213-22":[["rainy"],["windy"]],"english-notebook-20261213-23":[[["smelling","to smell"]],[["swimming","to swim"]]],"english-notebook-20261213-24":[["playing"],["singing"]],"english-notebook-20261213-25":[[["happy","He is happy","It is happy"]],[["The rabbit","rabbit"]]]});
+// Third distinct practice for each existing notebook record (and two for records previously offering only one).
+const additionalVariants={"math-notebook-20261201-01":[["48与17的和比（　）少9？","74。48＋17＋9＝74。",["74"]]],"math-notebook-20261201-02":[["6个7相加的和比（　）少4？","46。6×7＋4＝46。",["46"]]],"math-notebook-20261201-03":[["38＋17＋25＝？；74－26＋12＝？","80；60。两题都从左往右。",["80","60"]]],"math-notebook-20261201-04":[["用竖式计算：96－48＋25＝？","73。96－48＝48，再加25。",["73"]]],"math-notebook-20261201-05":[["72＞（　）×9，最大填几？","7。7×9＝63，8×9＝72，不满足严格大于。",["7"]]],"math-notebook-20261201-06":[["每盒蜡笔6支，买4盒，又买3支，一共有多少支？","27支。4×6＋3＝27。",["27"]]],"math-notebook-20261201-07":[["有39本书，借走5本，剩下的分给5组，每组7本，够不够？","不够。39－5＝34，5×7＝35，少1本。",[["不够","不够分","否","不可以"]]]],"math-notebook-20261201-08":[["小猫有6只，小狗是小猫的3倍多5只，小狗有几只？","23只。6×3＋5＝23。",["23"]]],"math-notebook-20261201-09":[["★＋▲＋▲＝17，★＋★＋▲＋▲＋▲＝29，求 ★ 和 ▲。","★＝7，▲＝5。两式相减得★＋▲＝12。",["7","5"]]],"math-notebook-20261201-10":[["用竖式计算：93－27－27＝？","39。93－27＝66，66－27＝39。",["39"]]],"math-notebook-20261201-11":[["3个3相乘的积是多少？","27。3×3×3＝27。",["27"]]],"math-notebook-20261201-12":[["17比两个6相乘的积少多少？","19。6×6－17＝19。",["19"]]],"math-notebook-20261201-13":[["45比两个6相乘的积多多少？","9。45－6×6＝9。",["9"]]],"math-notebook-20261201-14":[["纸带连续对折两次，每小段长8厘米，原来长多少？","32厘米。2次对折得到4段。",["32"]]],"math-notebook-20261201-15":[["小安有8颗星，小乐有20颗。小乐给小安几颗就一样多？","6颗。两人相差12颗，取一半。",["6"]]],"math-notebook-20261208-16":[["8×3 ○ 4×7，填＞、＜或＝。","＜。24＜28。",["<"]]],"math-notebook-20261208-17":[["5×6 ○ 36－7，填＞、＜或＝。","＞。30＞29。",[">"]]],"math-notebook-20261208-18":[["54－（　）＞42－8，最大填几？","19。54－19＝35＞34。",["19"]]],"math-notebook-20261208-19":[["6×（　）－5＜31，最大填几？","5。填6恰好31。",["5"]]],"math-notebook-20261208-20":[["（　）×5＋3＜39，最大填几？","7。7×5＋3＝38。",["7"]]],"math-notebook-20261208-21":[["（　）×4＝8×5，括号里填几？","10。8×5＝40，40÷4＝10。",["10"]]],"math-notebook-20261208-22":[["每天写9个字，写了5天还差4个字没写，一共要写多少字？","49个。9×5＋4＝49。",["49"]],["小红每天写8个字，写了6天后还剩3个字没写，一共多少字？","51个。8×6＋3＝51。",["51"]]],"math-notebook-20261208-23":[["三种饮品分别7元、8元、10元，满20减4元，各买一杯需付多少？","21元。7＋8＋10－4＝21。",["21"]]],"math-notebook-20261213-24":[["（　）×4＝6×8","12。6×8＝48，48÷4＝12。",["12"]]],"math-notebook-20261213-25":[["（　）×7－3×7＝5×7","8。8－3＝5。",["8"]]],"math-notebook-20261213-26":[["各空填正整数：10×6－（　）×6＝（　）×8＝48，括号里分别填几？","2；6。10－2＝8，8×6＝48＝6×8。",["2","6"]]],"math-notebook-20261213-27":[["13×6－8×6＋4×6＝（　）×6＝（　）","9；54。13－8＋4＝9。",["9","54"]]],"math-notebook-20261213-28":[["48－（　）＞30－6，最大填几？","23。48－23＝25＞24。",["23"]]],"math-notebook-20261213-29":[["9×（　）－2＜43，最大填几？","4。填5恰好43。",["4"]]],"math-notebook-20261213-30":[["（　）×8＋4＜62，最大填几？","7。7×8＋4＝60。",["7"]]],"math-notebook-20261213-31":[["82比2个9的和多多少？","64。82－2×9＝64。",["64"]]],"math-notebook-20261213-32":[["2个8的积比几少13？","77。8×8＋13＝77。",["77"]]],"math-notebook-20261213-33":[["2个9的和比2个9的积少多少？","63。9×9－2×9＝63。",["63"]]],"math-notebook-20261213-34":[["比3个3的积少6的数是多少？","21。3×3×3－6＝21。",["21"]]],"math-notebook-20261213-35":[["5排座位，2排各8个、3排各7个。三种算法：①5×7＋2；②5×8－2；③2×8＋3×7。正确的有几种？","2。总数37，①③正确。",["2"]]],"math-notebook-20261213-36":[["3条大船每条坐9人，4条小船每条坐5人，另有2人没座位，一共多少人？","49人。3×9＋4×5＋2＝49。",["49"]]],"math-notebook-20261213-37":[["彩带连续对折3次，每小段长6厘米，原来长多少？","48厘米。8×6＝48。",["48"]]],"math-notebook-20261213-38":[["绳子第一次剪去一半多2米，第二次剪去剩下的一半，最后剩7米。原来多长？","32米。最后7，第一次剪完14，原来(14＋2)×2＝32。",["32"]]],"math-notebook-20261213-39":[["绳子长85米，第一次用去31米，第二次比第一次少9米。比原来短了多少？","53米。31＋(31－9)＝53。",["53"]]],"math-notebook-20261216-40":[["12×7＝（　）×7＋7×5","7。12－5＝7。",["7"]],["17×4＝（　）×4＋4×9","8。17－9＝8。",["8"]]],"math-notebook-20261216-41":[["把被减数38看成83，减数没变，算出的差比正确的差多多少？","45。83－38＝45。",["45"]],["把被减数54看成45，减数没变，算出的差比正确的差少多少？","9。54－45＝9。",["9"]]],"math-notebook-20261216-42":[["小雨画了19幅画，小西比她多画8幅。两个人一共画了多少幅？","46幅。19＋19＋8＝46。",["46"]],["小林折了28只纸鹤，小华比他多折11只，两人合计多少只？","67只。28＋28＋11＝67。",["67"]]],"math-notebook-20261216-43":[["停车场开走19辆，又开来8辆，现在有46辆。原来有多少辆？","57辆。46－8＋19＝57。",["57"]],["停车场开走24辆，又开来17辆，现在有41辆。原来有多少辆？","48辆。41－17＋24＝48。",["48"]]],"math-notebook-20261216-44":[["十字形队伍四个方向人数一样。最前面的同学到中间同学之间有2人。一共有多少人？","13人。4×3＋1＝13。",["13"]],["十字形队伍四个方向人数相同。最前面的同学和正中间的小明之间有5人。队伍共多少人？","25人。每个方向6人，4×6＋1＝25。",["25"]]],"english-notebook-20261208-01":[["My friend is ___ Japan.（来自）","from。be from 表示来自。",["from"]]],"english-notebook-20261208-02":[["Do you have a red pencil? 分别写肯定和否定的简短回答。","Yes, I do. / No, I don't.",["Yes, I do","No, I don't"]]],"english-notebook-20261208-03":[["写出前后字母：___ Gg ___；注意大小写。","Ff、Hh。",["Ff","Hh"]]],"english-notebook-20261208-04":[["___ Tom have a toy car? Yes, he ___ a toy car.","Does；has。",["Does","has"]]],"english-notebook-20261208-05":[["规则：Keep quiet. Don't eat. 哪项不是规则？A. Keep quiet. B. Eat here.","B。Don't eat 表示不要吃东西。",[["B","Eat here"]]]],"english-notebook-20261208-06":[["Let's ___ (dance). ___ (This / These) is my bag.","dance；This。",["dance","This"]]],"english-notebook-20261208-07":[["填字母邻居：___ Dd ___；___ n ___","Cc、Ee；m、o。",["Cc","Ee","m","o"]]],"english-notebook-20261208-08":[["He is a ___ (good / well) player. He plays ___. Let me ___ (join).","good；well；join。",["good","well","join"]]],"english-notebook-20261208-09":[["The boy ___ (have) three ___ (book).","has；books。",["has","books"]]],"english-notebook-20261208-10":[["Lily likes dolphins. Ben likes sharks. 判断：Ben likes dolphins.","False。Ben likes sharks.",[["F","False","错","错误","×","不正确"]]]],"english-notebook-20261208-11":[["___ comes after spring. The child has two ___ (foot).","Summer；feet。",["Summer","feet"]]],"english-notebook-20261208-12":[["I'm waiting ___ the bus. We go to school ___ foot.","for；on。",["for","on"]]],"english-notebook-20261208-13":[["___ have a new classroom. It is ___ classroom. (we / our)","We；our。",["we","our"]]],"english-notebook-20261208-14":[["Can I read your book? — ___ A. Yes, I can. B. Yes, of course.","B。允许对方做某事。",[["B","Yes, of course"]]]],"english-notebook-20261208-15":[["___ a big cake! ___ again, please. (What / Try)","What；Try。",["What","Try"]]],"english-notebook-20261208-16":[["选出不同类：I / your / he / she","your。其余为人称代词。",["your"]]],"english-notebook-20261208-17":[["Mum likes dancing. My sister likes singing. Who likes singing?","My sister。",[["My sister","sister"]]]],"english-notebook-20261213-18":[["选出不同类：moon / star / cloudy / sun","cloudy。其余为名词。",["cloudy"]]],"english-notebook-20261213-19":[["I can ___ the sweet apple. A. hear B. taste C. see（尝到）","B 或 taste。",[["B","taste"]]]],"english-notebook-20261213-20":[["We are talking ___ our new school. (about / at)","about。",["about"]]],"english-notebook-20261213-21":[["The dogs are hungry. ___ bowls are empty. (they)","Their。",["their"]]],"english-notebook-20261213-22":[["It is a ___ morning. (sun)","sunny。",["sunny"]]],"english-notebook-20261213-23":[["I love ___ books. (read)","reading 或 to read。",[["reading","to read"]]]],"english-notebook-20261213-24":[["The girl is ___ a picture. (draw)","drawing。",["drawing"]]],"english-notebook-20261213-25":[["A little bird sees its mother. It feels happy. How does the bird feel?","Happy。",[["Happy","It is happy","The bird is happy"]]]],"chinese-notebook-20261208-01":[["选字：生活（艰／坚）苦；石头（艰／坚）硬。","艰；坚。",["艰","坚"]]],"chinese-notebook-20261208-02":[["小组去图书馆查资料、借书。哪一项不是目的？A. 买水果 B. 查资料 C. 借书","A。短文没说买水果。",[["A","买水果"]]]],"chinese-notebook-20261208-03":[["给“相似”和“像棉花似的”中的“似”注音。","sì；shì。",[["sì","si4"],["shì","shi4"]]]],"chinese-notebook-20261208-04":[["选字：刀（峰／锋）、蜜（蜂／峰）、屏（幕／墓）。","锋；蜂；幕。",["锋","蜂","幕"]]],"chinese-notebook-20261208-05":[["小华一次次实验失败，但不放弃自己的理想。请用一句关于青云之志的名言鼓励他。","穷且益坚，不坠青云之志。",["穷且益坚，不坠青云之志"]]],"chinese-notebook-20261208-06":[["“午后刮起了大风。大家关好窗户。”有几句话？为什么关窗？","两句；因为刮大风。",[["两","2","两句","二句","2句"],["刮大风","大风","刮起大风","刮起了大风","因为刮大风","因为刮起了大风","因为大风"]]]],"chinese-notebook-20261208-07":[["“树叶像一只只小船。”什么被比作小船？一（　）树叶（填量词）。","树叶；片。",["树叶","片"]]],"chinese-notebook-20261208-08":[["“小狗十分健壮。”健壮更接近“强壮”还是“瘦弱”？","强壮。",["强壮"]]]};
+Object.assign(gradingRules,{
+ "math-notebook-20261216-40":[["6"]],
+ "math-notebook-20261216-41":[[["少27","少了27","少27辆","少了27辆"]]],
+ "math-notebook-20261216-42":[["61"]],
+ "math-notebook-20261216-43":[[["51","51辆"]]],
+ "math-notebook-20261216-44":[["21"]]
+});
 function normalized(v,caseSensitive=false){
  let t=String(v).normalize("NFKC").trim().replace(/[’‘]/g,"'").replace(/[\s,，。.!！?？、；;：:]/g,"");
  if(!caseSensitive)t=t.toLowerCase();
- if(/^[+-]?\d+(?:元钱|元|个|支|只|颗|本|厘米|米|段|人|种)?$/.test(t))t=String(Number(t.match(/^[+-]?\d+/)[0]));
+ if(/^[+-]?\d+(?:元钱|元|个|支|只|颗|本|厘米|米|段|人|种|辆|幅)?$/.test(t))t=String(Number(t.match(/^[+-]?\d+/)[0]));
  return t;
 }
 function matches(input,expected,caseSensitive=false){return input.length===expected.length&&expected.every((group,i)=>(Array.isArray(group)?group:[group]).some(a=>normalized(a,caseSensitive)===normalized(input[i],caseSensitive)));}
 function expectedFor(p){
+ const added=additionalVariants[p.id]?.find(v=>v[0]===p.q);if(added)return added[2];
  const rules=gradingRules[p.id];if(!rules)return null;
  if(extra[p.id]?.[0]===p.q)return rules[1];
  const original=[...initialMathRecords,...initialEnglishRecords,...initialChineseRecords].find(r=>r.id===p.id);
@@ -85,8 +95,31 @@ function variantsFor(r){
  const v=[];
  if(p&&p[0]&&p[1]&&!/math-notebook-20261208-22/.test(r.id))v.push([p[0],p[1].replace(/[）)]$/,'')]);
  if(extra[r.id])v.push(extra[r.id]);
+ for(const a of additionalVariants[r.id]||[])if(!v.some(x=>x[0]===a[0]))v.push(a.slice(0,2));
  // An explicitly separated variant is preferred over original text that may expose answers.
  return v;
+}
+// Reconstruct evidence using saved question text, not legacy streaks or mutable variant indices.
+function masteryEvidence(id){
+ const seen=new Set();
+ const r=records.find(x=>x.id===id);
+ const eligible=new Set(r?variantsFor(r).map(v=>v[0]):[]);
+ for(const d of Object.values(state.days).sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
+  for(const p of d.picks||[]){
+   if(p.id!==id)continue;
+   if(p.result==='review'||(p.submitted&&p.verdict===false))seen.clear();
+   else if(p.result==='correct'&&eligible.has(p.q))seen.add(p.q);
+  }
+ }
+ return seen;
+}
+function nextVariant(r,variants,fallback){
+ const mastered=masteryEvidence(r.id);
+ for(let n=0;n<variants.length;n++){
+  const i=(fallback+n)%variants.length;
+  if(!mastered.has(variants[i][0]))return i;
+ }
+ return fallback;
 }
 // Rotate eligible topics by Shanghai day; recent served questions count even if unanswered.
 const rotationVersion=2;
@@ -118,7 +151,8 @@ function pick(date){
   for(const {r} of rotated.slice(0,count)){
    const variants=variantsFor(r),previous=prior.flatMap(x=>x.picks).find(p=>p.id===r.id);
    const previousIndex=previous?variants.findIndex(v=>v[0]===previous.q):-1;
-   const i=previousIndex>=0?(previousIndex+1)%variants.length:(state.skills[r.id]?.attempts||0)%variants.length;
+   const fallback=previousIndex>=0?(previousIndex+1)%variants.length:(state.skills[r.id]?.attempts||0)%variants.length;
+   const i=nextVariant(r,variants,fallback);
    picks.push({id:r.id,type:r.type,q:variants[i][0],a:variants[i][1],variant:i,checked:false,result:null});
   }
  }
@@ -142,7 +176,7 @@ function refreshRemaining(s){
   const candidates=records.filter(r=>r.type===p.type&&!used.has(r.id)&&variantsFor(r).length)
     .sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id))||hash(s.date+'refresh'+a.id)-hash(s.date+'refresh'+b.id)||a.id.localeCompare(b.id));
   const r=candidates[0];if(!r)continue;
-  const variants=variantsFor(r),j=(state.skills[r.id]?.attempts||0)%variants.length;
+  const variants=variantsFor(r),j=nextVariant(r,variants,(state.skills[r.id]?.attempts||0)%variants.length);
   used.add(r.id);s.picks[i]={id:r.id,type:r.type,q:variants[j][0],a:variants[j][1],variant:j,checked:false,result:null};changed=true;
  }
  if(changed){s.refreshed=true;persist();}
@@ -180,7 +214,7 @@ function paint(){
   if(perfect){const claim=button(s.reward?'家庭奖励已确认':'家长确认奖励',()=>{if(!s.reward&&confirm('家长确认已经兑现本次奖励？')){s.reward=true;persist();paint();}},'primary');claim.disabled=s.reward;root.append(claim);}
  }else if(!active){
   root.append(node('p',s.elapsed>=900?'15分钟到了，先休息。仍可不限时完成剩余题，不扣星。':'每天五道题。先输入答案，再提交判题；正确答案提交后才显示。'));
-  if(s.elapsed>=900){root.append(button('休息后继续（不限时）',()=>{s.untimed=true;persist();showQuestion(s);},'primary'));}else root.append(button(s.started?'继续闯关':'开始今日闯关',start,'primary'));
+  if(s.elapsed>=900){root.append(button('不限时继续第 '+(done+1)+' 关',()=>{s.untimed=true;persist();showQuestion(s);},'primary'));}else root.append(button(s.started?'继续第 '+(done+1)+' 关':'开始今日闯关',start,'primary'));
   if(s.untimed)showQuestion(s);
  }else showQuestion(s);
  if(s.started&&!s.refreshed&&!finished&&!s.untimed&&s.elapsed<900){
@@ -196,13 +230,13 @@ function paint(){
  review.open=finished&&wrong.some(x=>x.date===s.date);
  if(!wrong.length)review.append(node('p','暂无闯关错题。'));
  for(const {p,i,date} of wrong){
-  const skill=state.skills[p.id];
+  const count=masteryEvidence(p.id).size;
   const card=node('article','','mission-question');
   card.append(node('div',date+' · 第 '+(i+1)+' 关 · '+names[p.type],'meta'),node('h3',p.q));
   const answer=node('details','','answer-reveal');
   answer.append(node('summary','做完后查看答案与思路'),node('p',p.a,'mission-answer'));
   if(submittedText(p))card.append(node('p','当时提交：'+submittedText(p),'meta'));
-  card.append(answer,node('p',skill?.streak>=3?'复习状态：已掌握（连续三次独立答对）':'复习状态：待巩固 · 连续答对 '+(skill?.streak||0)+'/3 次','meta'));
+  card.append(answer,node('p',count>=3?'复习状态：已掌握（连续答对三道不同变式题）':'复习状态：待巩固 · '+count+'/3 道不同变式题','meta'));
   review.append(card);
  }
  root.append(review);
