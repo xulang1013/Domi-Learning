@@ -4,7 +4,23 @@ const byId = id => document.getElementById(id);
 const editor = byId('editor');
 const form = byId('form');
 const fields = form.elements;
+const januaryItems = typeof januaryNotebook === 'undefined' ? [] : januaryNotebook;
+const januaryRows = januaryItems.map(item => item.row);
+const ribbonId = 'math-notebook-20261201-14';
+const duplicateRibbonId = 'math-notebook-20261213-37';
+
+// Combine only the two known copies. Never drop a locally edited card or a photo.
+function combineRibbon(rows) {
+  const a = rows.find(r => r.id === ribbonId);
+  const b = rows.find(r => r.id === duplicateRibbonId);
+  if (!a || !b) return rows;
+  const seed = initialMathRecords.find(r => r.id === duplicateRibbonId);
+  if (!seed || a.type !== 'mistake' || a.body !== initialMathRecords.find(r => r.id === ribbonId)?.body ||
+      !['title','body','practice','reason','photo','date','type'].every(k => b[k] === seed[k])) return rows;
+  return rows.filter(r => r !== b).map(r => r === a ? {...a, mastered:a.mastered || b.mastered} : r);
+}
 let records = [];
+let notebooksLoaded = false;
 let filter = 'all';
 let editing;
 let photo;
@@ -67,8 +83,24 @@ try {
     localStorage.setItem(key, JSON.stringify(records));
     localStorage.setItem(chineseSeedKey, '1');
   }
+  notebooksLoaded = true;
 }
 catch { notice('无法读取本机记录。可尝试导入已有备份。'); }
+
+// Seed a batch just once, including on devices that already have the older notebooks.
+try {
+  const batchKey = key + '-20270101';
+  if (notebooksLoaded && januaryRows.length && !localStorage.getItem(batchKey)) {
+    if (!januaryRows.every(valid)) throw Error();
+    const ids = new Set(records.map(r => r.id));
+    const signature = r => r.type + ':' + r.body.normalize('NFKC').replace(/\s/g,'');
+    const texts = new Set(records.map(signature));
+    const next = combineRibbon(records);
+    records = [...next, ...januaryRows.filter(r => !ids.has(r.id) && !texts.has(signature(r)))];
+    localStorage.setItem(key, JSON.stringify(records));
+    localStorage.setItem(batchKey, '1');
+  }
+} catch { notice('本次新增题目未能保存到本机，请检查浏览器存储空间。'); }
 
 function valid(row) {
   return row && ['id','title','date','body','reason','practice','photo'].every(k => typeof row[k] === 'string')
@@ -111,7 +143,7 @@ function render() {
   // Number each subject independently before applying search or subject filters.
   // Keep record IDs and stored review progress unchanged.
   const subjectOrder = Object.keys(labels);
-  const seedOrder = new Map([...initialMathRecords, ...initialEnglishRecords, ...initialChineseRecords].map((r,i) => [r.id,i]));
+  const seedOrder = new Map([...initialMathRecords, ...initialEnglishRecords, ...initialChineseRecords, ...januaryRows].map((r,i) => [r.id,i]));
   const storedOrder = new Map(records.map((r,i) => [r.id,i]));
   const ordered = [...records].sort((a,b) =>
     subjectOrder.indexOf(a.type) - subjectOrder.indexOf(b.type) ||
@@ -286,7 +318,7 @@ byId('backup').onchange = async event => {
     const merged = new Map(records.map(row => [row.id,row]));
     let added = 0;
     for (const row of data.records) if (!merged.has(row.id)) { merged.set(row.id,row); added++; }
-    save([...merged.values()]);
+    save(combineRibbon([...merged.values()]));
     notice('已导入 '+added+' 条新记录。');
   } catch { notice('导入失败，请检查备份格式和浏览器剩余空间。'); }
   finally { input.value = ''; }

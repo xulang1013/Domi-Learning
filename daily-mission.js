@@ -62,6 +62,17 @@ Object.assign(gradingRules,{
  "math-notebook-20261216-43":[[["51","51辆"]]],
  "math-notebook-20261216-44":[["21"]]
 });
+// The first variant is also the notebook practice. variantsFor skips an identical prompt.
+if (typeof januaryNotebook !== 'undefined') {
+ for (const {row, variants} of januaryNotebook) additionalVariants[row.id] = variants;
+}
+// Keep old answers and completed challenges valid after merging the two ribbon cards.
+const ribbon = 'math-notebook-20261201-14', oldRibbon = 'math-notebook-20261213-37';
+const topicId = id => id === oldRibbon && !records.some(r => r.id === oldRibbon) && records.some(r => r.id === ribbon) ? ribbon : id;
+if (topicId(oldRibbon) === ribbon) {
+ const pair = splitPractice(initialMathRecords.find(r => r.id === oldRibbon).practice);
+ additionalVariants[ribbon].push([...pair,gradingRules[oldRibbon][0]], [...extra[oldRibbon],gradingRules[oldRibbon][1]], ...additionalVariants[oldRibbon]);
+}
 function normalized(v,caseSensitive=false){
  let t=String(v).normalize("NFKC").trim().replace(/[’‘]/g,"'").replace(/[\s,，。.!！?？、；;：:]/g,"");
  if(!caseSensitive)t=t.toLowerCase();
@@ -101,12 +112,13 @@ function variantsFor(r){
 }
 // Reconstruct evidence using saved question text, not legacy streaks or mutable variant indices.
 function masteryEvidence(id){
+ id=topicId(id);
  const seen=new Set();
  const r=records.find(x=>x.id===id);
  const eligible=new Set(r?variantsFor(r).map(v=>v[0]):[]);
  for(const d of Object.values(state.days).sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
   for(const p of d.picks||[]){
-   if(p.id!==id)continue;
+   if(topicId(p.id)!==id)continue;
    if(p.result==='review'||(p.submitted&&p.verdict===false))seen.clear();
    else if(p.result==='correct'&&eligible.has(p.q))seen.add(p.q);
   }
@@ -132,7 +144,7 @@ function pick(date){
  const picks=[];
  const prior=Object.values(state.days).filter(x=>x.date<date&&Array.isArray(x.picks)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
  const yesterday=addDays(date,-1),lastSeen=new Map();
- for(const x of prior)for(const p of x.picks)if(!lastSeen.has(p.id))lastSeen.set(p.id,x.date);
+ for(const x of prior)for(const p of x.picks)if(!lastSeen.has(topicId(p.id)))lastSeen.set(topicId(p.id),x.date);
  const timestamp=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
  for(const [type,count] of [['mistake',3],['other',1],['english',1]]){
   const pool=records.filter(r=>r.type===type&&variantsFor(r).length).sort((a,b)=>hash(a.id)-hash(b.id)||a.id.localeCompare(b.id));
@@ -168,7 +180,7 @@ function session(){
 // A started mission may swap only untouched questions, once, without changing its clock or results.
 function refreshRemaining(s){
  if(s.refreshed||s.elapsed>=900)return false;
- const used=new Set(s.picks.map(p=>p.id));
+ const used=new Set(s.picks.map(p=>topicId(p.id)));
  const recent=new Set(Object.values(state.days).filter(x=>x.date===addDays(s.date,-1)).flatMap(x=>(x.picks||[]).map(p=>p.id)));
  let changed=false;
  for(let i=0;i<s.picks.length;i++){
